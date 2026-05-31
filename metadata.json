@@ -1,0 +1,6 @@
+{
+  "name": "AI Chatbot",
+  "description": "A polished, feature-rich AI chatbot web application inspired by ChatGPT, powered by the Gemini API.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

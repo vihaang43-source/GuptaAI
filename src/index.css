@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #09090b;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-hover: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --accent: #6366f1;
+  --text: #e4e4e7;
+  --text-dim: #a1a1aa;
+}
+
+/* Custom scrollbars for a clean look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Base resets */
+body {
+  font-family: var(--font-sans);
+  background-color: #040812;
+  background-image: 
+    linear-gradient(135deg, #040915 0%, #0d0617 50%, #1c0326 100%);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Glass panel background */
+.glass-panel {
+  background: rgba(8, 10, 24, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: var(--glass-hover);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Special radial glow background matching the uploaded logo */
+.radial-glow-bg {
+  position: relative;
+  background: #040812;
+}
+
+/* GPU-Accelerated Liquid Gradient Animating Keyframes */
+@keyframes liquid-drift-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(12%, -15%, 0) scale(1.2); }
+  66% { transform: translate3d(-10%, 12%, 0) scale(0.9); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes liquid-drift-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-15%, 12%, 0) scale(0.85); }
+  66% { transform: translate3d(12%, -10%, 0) scale(1.15); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes liquid-drift-3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8%, 10%, 0) scale(1.1); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.liquid-orb-1 {
+  animation: liquid-drift-1 24s infinite ease-in-out;
+  will-change: transform;
+}
+
+.liquid-orb-2 {
+  animation: liquid-drift-2 28s infinite ease-in-out;
+  will-change: transform;
+}
+
+.liquid-orb-3 {
+  animation: liquid-drift-3 18s infinite ease-in-out;
+  will-change: transform;
+}
+
+/* Premium Liquid Glass-Like Gradient with Movement and Gloss Reflective Layering */
+@keyframes liquid-glass-motion {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gupta-logo-gradient {
+  background: linear-gradient(135deg, 
+    rgba(15, 36, 102, 0.5) 0%, 
+    rgba(67, 12, 107, 0.55) 35%, 
+    rgba(127, 10, 110, 0.5) 70%,
+    rgba(22, 53, 133, 0.5) 100%
+  );
+  background-size: 240% 240%;
+  animation: liquid-glass-motion 14s infinite ease-in-out;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 
+    0 8px 32px rgba(4, 8, 18, 0.4),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.25),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.gupta-logo-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.12) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gupta-logo-gradient > * {
+  position: relative;
+  z-index: 2;
+}
+
+.gupta-border-gradient {
+  border-image: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%) 1;
+}
+
+.gupta-text-glow {
+  text-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+}
+
+/* Typing indicator cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
